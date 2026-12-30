@@ -1,27 +1,168 @@
+<!DOCTYPE html>
 <html lang="zh-TW">
-  
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta charset="utf-8">
-    <title> lix.story </title>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Lix's story</title>
+
+    <!-- 網站字體 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500;1,600&family=Noto+Serif+TC:wght@400;500;600&display=swap"
+          rel="stylesheet">
+
+    <style>
+      :root {
+        --cream: #F8F6F0;
+        --film-blue: #7899B4;
+        --light-blue: #D7E2E8;
+        --ink-blue: #344E63;
+        --indigo: #365574;
+        --dark-blue: #183653;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 120px;
+      }
+      body {
+        margin: 0;
+        background-color: var(--cream);
+        color: var(--dark-blue);
+        font-family: "Noto Serif TC", serif;
+        line-height: 1.8;
+      }
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background-color: var(--cream);
+      }
+      .site-header .container {
+        width: 92%; 
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 24px 0;
+        display: flex;
+
+        justify-content: space-between;
+        align-items: center;
+        
+        border-bottom: 1px solid var(--ink-blue);
+      }
+      .brand h1 {
+        margin: 0;
+        line-height: 1;
+      }
+      .brand a {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 64px;
+        font-weight: 600;
+        font-style: italic;
+        
+        letter-spacing: -2px;
+        color: var(--dark-blue);
+        text-decoration: none;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 48px;
+      }
+      .nav a {
+        position: relative;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 23px;
+        font-weight: 600;
+        
+        color: var(--dark-blue);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+      .nav a::after {
+        content: "";
+        position: absolute;
+        
+        left: 0;
+        bottom: -4px;
+        
+        width: 100%;
+        height: 1px;
+        
+        background-color: var(--film-blue);
+        transform: scaleX(0);
+        transform-origin: left;
+        
+        transition: transform 0.3s ease;
+      }
+      .nav a:hover {
+        color: var(--indigo);
+      }
+      .nav a:hover::after,
+      .nav a:focus-visible::after {
+        transform: scaleX(1);
+      }
+      @media (max-width: 768px) {
+        .site-header .container {
+          flex-direction: column;
+          gap: 14px;
+          padding: 16px 0;
+        }
+        .brand a {
+          font-size: 46px;
+        }
+        .nav {
+          gap: 20px;
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+        .nav a {
+          font-size: 18px;
+        }
+        html {
+          scroll-padding-top: 155px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .nav a,
+        .nav a::after {
+          transition: none;
+        }
+      }
+	  </style>
   </head>
-  
+
   <body>
+    <!-- 網站導覽列 -->
     <header class="site-header">
       <div class="container">
+
+      <!-- 網站名稱 -->
         <div class="brand">
-          <h1 id="[標題ID]" onclick="goHome()">Lix's Story</h1>
-          <h5>Something I experienced along the way.</h5>
+            <h1>
+              <a href="#home">Lix’s story</a>
+            </h1>
         </div>
-        <div class="nav">
-          <select onchange="showPage(this.value)">
-            <option value="home">Home</option>
-            <option value="travels">Travels</option>
-            <option value="life">Life Moments</option>
-            <option value="explore">Exploring</option>
-            <option value="aboutme">About Me</option>
-          </select>
-        </div>
+
+        <!-- 導覽選單 -->
+        <nav class="nav" aria-label="主要導覽">
+
+            <a href="#travels">Travels</a>
+
+            <a href="#life">Life Moments</a>
+
+            <a href="#progress">In Progress</a>
+
+        </nav>
       </div>
     </header>
 
@@ -87,8 +228,8 @@
       
     <hr>
 
-      <section id="explore">
-        <h2>Exploring</h2>
+      <section id="progress">
+        <h2>In Progress</h2>
       </section>
 
     <hr>
@@ -103,87 +244,4 @@
     <hr>
   </body>
 
-
-
-	<style>
-		section.page { display:none; }
-section#home { display:block; } /* 頁面一開啟就顯示 Home */
-body{ 
-  background-color:#ECF5FF; background-repeat:no-repeat; background-attachment:fixed; background-position:center; 
-  font-family: Arial, Helvetica, sans-serif; 
-  }
-.site-header{ 
-  position:relative; 
-  width:100%; 
-  text-align:left; 
-  color:#3C3C3C; 
-  background-color:rgba(163,197,247,0.68); 
-  border-radius:10px; 
-  }
-.site-header .container{ 
-  max-width:1000px; 
-  margin:0 auto; 
-  padding:18px 24px; 
-  position:relative; 
-  }
-.nav{ 
-  position:absolute; 
-  right:24px; 
-  top:50%; 
-  transform:translateY(-50%); 
-  }
-.brand{ 
-  display:inline-block; 
-  vertical-align:middle; 
-  }
-.brand h1{ 
-  margin:0; 
-  font-size:42px; 
-  color:#33373f; 
-  }
-
-.brand h5{ 
-  margin:6px 0 0 0; 
-  font-size:16px; 
-  color:#6b6f77; 
-  font-weight:600; 
-  }
-
-.nav select{ 
-  padding:8px 12px; 
-  border-radius:10px; 
-  border:1px solid #ddd; 
-  background:#D1E9E9; 
-  font-size:14px; 
-  }
-	</style>
-
-<script>
-	function changecolor1() {
-  	document.getElementById('text').style.color='blue'
-		}
-
-	function changecolor2() {
-  	document.getElementById('text').style.color='red'
-		}
-
-	function hide() {
-  	document.getElementById('text').style.display='none'
-		}
-
-	function show() {
-  	document.getElementById('text').style.display='block'
-		}
-
-	function resetPage(){
- 	 document.getElementById('text').style.color = 'black';
- 	 document.getElementById('text').style.display = 'block';
-		}
-
-
-</script>
-
-    <marquee direction"right"="" height="30" scrollamount="5">lixiuan_0504</marquee>
-
-	</body>
 </html>
