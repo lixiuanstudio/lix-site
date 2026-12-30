@@ -1,0 +1,189 @@
+<html lang="zh-TW">
+  
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta charset="utf-8">
+    <title> lix.story </title>
+  </head>
+  
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <div class="brand">
+          <h1 id="[標題ID]" onclick="goHome()">Lix's Story</h1>
+          <h5>Something I experienced along the way.</h5>
+        </div>
+        <div class="nav">
+          <select onchange="showPage(this.value)">
+            <option value="home">Home</option>
+            <option value="travels">Travels</option>
+            <option value="life">Life Moments</option>
+            <option value="explore">Exploring</option>
+            <option value="aboutme">About Me</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <hr>
+
+    <section id="home">
+      <h2>Home</h2>
+      <section>
+        <img src="">
+      </section>>
+      <p>
+        <a href="https://www.youtube.com/watch?v=bJYW68ogcaA&amp;list=RDbJYW68ogcaA&amp;start_radio=1">
+        <img src="C:\Users\User\Downloads\1125\IMG_5127.png" style="width:110px; height:100px; ">
+        </a>
+      </p>
+    </section>
+
+    <hr>
+
+      <section id="travels">
+        <h2>Travels</h2>
+        <div class="card">
+          <h3>旅遊故事1</h3>
+          <p>這是我的第一次旅行</p>
+          <button>查看更多</button>
+        </div>
+
+        <div class="card">
+          <h3>旅遊故事2</h3>
+          <p>這是我的第二次旅行</p>
+          <button>查看更多</button>
+        </div>
+
+        <div class="card">
+          <h3>旅遊故事3</h3>
+          <p>這是我的第三次旅行</p>
+          <button>查看更多</button>
+        </div>
+      </section>
+
+    <hr>
+
+      <section id="life">
+        <h2>Life Moments</h2>
+        <div class="大一">
+          <h3>大一</h3>
+          <p>待編輯</p>
+          <button>查看更多</button>
+        </div>
+
+        <div class="大二">
+          <h3>大二</h3>
+          <p>待編輯</p>
+          <button>查看更多</button>
+        </div>
+
+        <div class="大三">
+          <h3>大三</h3>
+          <p>待編輯</p>
+          <button>查看更多</button>
+        </div>
+      </section>
+      
+    <hr>
+
+      <section id="explore">
+        <h2>Exploring</h2>
+      </section>
+
+    <hr>
+
+      <section id="aboutme"> 
+        <h2>About me</h2>
+          <h3>聯絡資訊</h3>
+          <h5>Gmail:tracy950504@gmail.com</h5>
+          <h5>IG:lixiuan_0504</h5>
+      </section>
+
+    <hr>
+  </body>
+
+
+
+	<style>
+		section.page { display:none; }
+section#home { display:block; } /* 頁面一開啟就顯示 Home */
+body{ 
+  background-color:#ECF5FF; background-repeat:no-repeat; background-attachment:fixed; background-position:center; 
+  font-family: Arial, Helvetica, sans-serif; 
+  }
+.site-header{ 
+  position:relative; 
+  width:100%; 
+  text-align:left; 
+  color:#3C3C3C; 
+  background-color:rgba(163,197,247,0.68); 
+  border-radius:10px; 
+  }
+.site-header .container{ 
+  max-width:1000px; 
+  margin:0 auto; 
+  padding:18px 24px; 
+  position:relative; 
+  }
+.nav{ 
+  position:absolute; 
+  right:24px; 
+  top:50%; 
+  transform:translateY(-50%); 
+  }
+.brand{ 
+  display:inline-block; 
+  vertical-align:middle; 
+  }
+.brand h1{ 
+  margin:0; 
+  font-size:42px; 
+  color:#33373f; 
+  }
+
+.brand h5{ 
+  margin:6px 0 0 0; 
+  font-size:16px; 
+  color:#6b6f77; 
+  font-weight:600; 
+  }
+
+.nav select{ 
+  padding:8px 12px; 
+  border-radius:10px; 
+  border:1px solid #ddd; 
+  background:#D1E9E9; 
+  font-size:14px; 
+  }
+	</style>
+
+<script>
+	function changecolor1() {
+  	document.getElementById('text').style.color='blue'
+		}
+
+	function changecolor2() {
+  	document.getElementById('text').style.color='red'
+		}
+
+	function hide() {
+  	document.getElementById('text').style.display='none'
+		}
+
+	function show() {
+  	document.getElementById('text').style.display='block'
+		}
+
+	function resetPage(){
+ 	 document.getElementById('text').style.color = 'black';
+ 	 document.getElementById('text').style.display = 'block';
+		}
+
+
+</script>
+
+    <marquee direction"right"="" height="30" scrollamount="5">lixiuan_0504</marquee>
+
+	</body>
+</html>
