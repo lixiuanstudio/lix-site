@@ -37,6 +37,13 @@
         color: var(--dark-blue);
         font-family: "Noto Serif TC", serif;
         line-height: 1.8;
+        /* 網站主要內容區域 */
+        section {
+          width: 92%;
+          max-width: 1400px;
+          margin: 0 auto;
+          padding: 60px 0;
+        }
       }
       .site-header {
         position: sticky;
@@ -138,6 +145,156 @@
           transition: none;
         }
       }
+      /* =========================
+      首頁主視覺 Hero Section
+      ========================= */
+
+      #home.hero {
+          display: grid;
+
+          grid-template-columns: 4fr 3fr 3fr;
+
+          align-items: center;
+
+          gap: 32px;
+
+          width: 92%;
+          max-width: 1400px;
+
+          margin: 0 auto;
+          padding: 60px 0 80px;
+      }
+      /* 首頁照片共用設定 */
+      .hero-main img,
+      .hero-sub img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+        object-position: center;
+      }
+      /* 左側大型照片 */
+      .hero-main {
+        width: 100%;
+        min-width: 0;
+      }
+      /* 中間小型照片 */
+      .hero-sub {
+        width: 95%;
+        min-width: 0;
+        transform: translateY(40px);
+      }
+      /* 右側文字區域 */
+      .hero-content {
+        padding-left: 12px;
+        min-width: 0;
+      }
+      /* 英文標題 */
+      .hero-content h2 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(36px, 4vw, 64px);
+        font-weight: 500;
+        font-style: italic;
+        line-height: 1.2;
+        color: var(--dark-blue);
+        margin: 0 0 28px;
+      }
+      /* 中文短句 */
+      .hero-description {
+        font-family: "Noto Serif TC", serif;
+        font-size: 19px;
+        font-weight: 400;
+        line-height: 2;
+        letter-spacing: 3px;
+        color: var(--ink-blue);
+        margin: 0 0 52px;
+      }
+      /* 旅行地點 */
+      .hero-location {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 22px;
+        font-style: italic;
+        color: var(--indigo);
+        margin: 0 0 24px;
+      }
+      /* 輪播控制區域 */
+      .hero-controls {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        font-family: "Cormorant Garamond", serif;
+      }
+      /* 輪播按鈕 */
+      .hero-controls button {
+        display: grid;
+        place-items: center;
+        background: transparent;
+        border: none;
+        padding: 4px;
+        min-width: 32px;
+        min-height: 40px;
+        font-size: 23px;
+        color: var(--dark-blue);
+        cursor: pointer;
+        transition: color 0.3s ease,
+        transform 0.3s ease;
+      }
+      /* 滑鼠移到按鈕上 */
+      .hero-controls button:hover {
+        color: var(--film-blue);
+      }
+      /* 左箭頭動畫 */
+      #prev:hover {
+        transform: translateX(-5px);
+      }
+      /* 右箭頭動畫 */
+      #next:hover {
+        transform: translateX(5px);
+      }
+      /* 照片編號 */
+      #slide-number {
+        font-size: 20px;
+        font-style: italic;
+        white-space: nowrap;
+        color: var(--ink-blue);
+      }
+      /* 平板與較窄的視窗 */
+      @media (max-width: 1000px) {
+        #home.hero {
+          grid-template-columns: 4fr 3fr;
+          gap: 24px;
+          padding: 40px 0;
+        }
+        .hero-sub {
+          transform: translateY(20px);
+        }
+        .hero-content {
+          grid-column: 1 / -1;
+          padding-left: 0;
+          margin-top: 30px;
+        }
+        .hero-description {
+          margin-bottom: 24px;
+        }
+      }
+      /* 手機版 */
+      @media (max-width: 600px) {
+        #home.hero {
+          gap: 14px;
+          padding: 28px 0 48px;
+        }
+        .hero-content h2 {
+          font-size: 40px;
+          margin-bottom: 16px;
+        }
+        .hero-description {
+          font-size: 16px;
+          letter-spacing: 2px;
+        }
+        .hero-controls {
+          gap: 16px;
+        }
+      }
 	  </style>
   </head>
 
@@ -166,21 +323,73 @@
       </div>
     </header>
 
-    <hr>
+    <!-- =========================
+     首頁主視覺 Hero Section
+========================== -->
 
-    <section id="home">
-      <h2>Home</h2>
-      <section>
-        <img src="">
-      </section>>
-      <p>
-        <a href="https://www.youtube.com/watch?v=bJYW68ogcaA&amp;list=RDbJYW68ogcaA&amp;start_radio=1">
-        <img src="C:\Users\User\Downloads\1125\IMG_5127.png" style="width:110px; height:100px; ">
-        </a>
-      </p>
-    </section>
+  <section id="home" class="hero">
 
-    <hr>
+      <!-- 左側大圖 -->
+      <div class="hero-main">
+
+          <img
+              src="image/home/home-Tokyo-1.jpeg"
+              alt="東京旅行風景"
+          >
+
+      </div>
+
+      <!-- 中間小圖 -->
+      <div class="hero-sub">
+
+          <img
+              src="image/home/home-Tokyo-2.jpeg"
+              alt="東京旅行片段"
+          >
+
+      </div>
+
+      <!-- 右側文字 -->
+      <div class="hero-content">
+
+          <h2>Along the way.</h2>
+
+          <p class="hero-description">
+              去過的地方，<br>
+              想留下的日子。
+          </p>
+
+          <p class="hero-location">
+              Tokyo, Japan
+          </p>
+
+          <!-- 輪播控制按鈕 -->
+          <div class="hero-controls">
+
+              <button id="prev"
+                      aria-label="上一組照片">
+                  ←
+              </button>
+
+              <span id="slide-number">
+                  01 / 01
+              </span>
+
+              <button id="next"
+                      aria-label="下一組照片">
+                  →
+              </button>
+
+              <button id="pause"
+                      aria-label="暫停輪播">
+                  Ⅱ
+              </button>
+
+          </div>
+
+      </div>
+
+  </section>
 
       <section id="travels">
         <h2>Travels</h2>
@@ -203,8 +412,6 @@
         </div>
       </section>
 
-    <hr>
-
       <section id="life">
         <h2>Life Moments</h2>
         <div class="大一">
@@ -225,14 +432,10 @@
           <button>查看更多</button>
         </div>
       </section>
-      
-    <hr>
 
       <section id="progress">
         <h2>In Progress</h2>
       </section>
-
-    <hr>
 
       <section id="aboutme"> 
         <h2>About me</h2>
@@ -240,8 +443,35 @@
           <h5>Gmail:tracy950504@gmail.com</h5>
           <h5>IG:lixiuan_0504</h5>
       </section>
+    <script>
+      // ============================
+      // 首頁輪播資料
+      // ============================
+      const slides = [
+        {
+          mainImage: "image/home/home-01.jpg",
+          subImage: "image/home/home-02.jpg",
+          title: "Along the way.",
+          description: "去過的地方，\n想留下的日子。",
+          location: "Tokyo, Japan"
+        },
+        {
+          mainImage: "image/home/home-03.jpg",
+          subImage: "image/home/home-04.jpg",
+          title: "Somewhere on my own.",
+          description: "第一次獨自出發，\n也慢慢習慣一個人。",
+          location: "Mt. Fuji, Japan"
+        },
+        {
+          mainImage: "image/home/home-05.jpg",
+          subImage: "image/home/home-06.jpg",
+          title: "Ordinary days.",
+          description: "偶爾也想好好記住，\n沒有出發的日子。",
+          location: "Taipei, Taiwan"
+        }
+      ];
+    </script>
 
-    <hr>
   </body>
 
 </html>
